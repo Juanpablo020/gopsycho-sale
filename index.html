@@ -43,14 +43,10 @@
   <p class="price">Vraagprijs <strong id="price">&nbsp;</strong></p>
   <p class="sub" id="sub">&nbsp;</p>
 
-  <div class="done" id="done" hidden>
-    <p><strong>Ontvangen.</strong> Je bericht is verstuurd. Je krijgt antwoord op het e-mailadres dat je hebt opgegeven.</p>
-  </div>
-
   <hr>
 
   <h2>Reageren</h2>
-  <form id="form" method="POST" target="gf" novalidate
+  <form id="form" method="POST"
         action="https://docs.google.com/forms/d/e/1FAIpQLSdw_W0Pz2HUw57ivesoXNUiXCacC8iCse4m3pnAd1rsk0MG-g/formResponse">
     <input type="hidden" name="entry.1568798477" id="domeinveld" value="">
     <input type="hidden" name="fvv" value="1">
@@ -69,8 +65,6 @@
     <button type="submit">Verstuur</button>
     <p class="fine">Je gegevens worden alleen gebruikt om op je bericht te antwoorden.</p>
   </form>
-  <iframe name="gf" id="gf" title="verzenden" style="display:none"></iframe>
-
   <hr>
 
   <p>Deze naam is direct van de eigenaar te koop, zonder tussenpersoon. Overname gebeurt via een registrar-transfer; de betaling spreken we samen af.</p>
@@ -108,12 +102,8 @@
 
   var form = document.getElementById("form");
   form.addEventListener("submit", function(){
-    if (!form.checkValidity()) { return; }
-    setTimeout(function(){
-      form.hidden = true;
-      document.getElementById("done").hidden = false;
-      document.getElementById("done").scrollIntoView({block:"center"});
-    }, 100);
+    var btn = form.querySelector('button[type="submit"]');
+    if (btn) { btn.disabled = true; btn.textContent = "Versturen\u2026"; }
   });
 })();
 </script>
